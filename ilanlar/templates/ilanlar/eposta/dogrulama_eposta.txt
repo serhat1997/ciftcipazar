@@ -1,0 +1,11 @@
+Merhaba {{ kullanici.username }},
+
+Çiftçi Pazarı'na üye olduğunuz için teşekkür ederiz. Hesabınızı aktifleştirmek
+için aşağıdaki bağlantıya tıklamanız yeterli:
+
+{{ dogrulama_linki }}
+
+Bu bağlantıyı siz talep etmediyseniz, bu e-postayı görmezden gelebilirsiniz.
+
+İyi alışverişler dileriz,
+Çiftçi Pazarı

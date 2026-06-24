@@ -1,0 +1,43 @@
+{% load static %}
+<div class="ilan-kart-sarici">
+    <a href="{% url 'ilan_detay' ilan.pk %}" class="ilan-kart">
+        <div class="ilan-kart-foto-sarici">
+        {% if ilan.fotograf %}
+            <img src="{{ ilan.fotograf.url }}" alt="{{ ilan.baslik }}">
+        {% else %}
+            <div class="kart-foto-yok">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-6 6"/></svg>
+                <span>Fotoğraf yok</span>
+            </div>
+        {% endif %}
+        </div>
+        <div class="kart-icerik">
+            <span class="kategori-etiket">{{ ilan.kategori }}</span>
+            <h3>{{ ilan.baslik }}</h3>
+            <p class="fiyat">{{ ilan.fiyat }} TL <span style="font-size:0.7em;color:var(--ink-soft);font-weight:400;">/ {{ ilan.get_birim_display }}</span></p>
+            <p class="detay-satir">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-6 9 6v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                {{ ilan.miktar }} {{ ilan.get_birim_display }} mevcut
+            </p>
+            <p class="detay-satir">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-7.5 7-12a7 7 0 10-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                {{ ilan.ilce }}, {{ ilan.sehir }}
+            </p>
+            <p class="detay-satir">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>
+                Hasat: {{ ilan.hasat_tarihi }}
+            </p>
+        </div>
+    </a>
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'favori_degistir' ilan.pk %}" class="favori-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" class="favori-buton{% if ilan.pk in favori_id_seti %} aktif{% endif %}" aria-label="Favorilere ekle/çıkar" title="Favorilere ekle/çıkar">
+            <svg viewBox="0 0 24 24" fill="{% if ilan.pk in favori_id_seti %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 21s-7.5-4.6-10-9.3C.5 8.4 2.3 5 5.6 5c1.9 0 3.4 1 4.4 2.4C11 6 12.5 5 14.4 5 17.7 5 19.5 8.4 22 11.7 19.5 16.4 12 21 12 21z"/>
+            </svg>
+        </button>
+    </form>
+    {% endif %}
+</div>

@@ -1,0 +1,18 @@
+{% extends 'ilanlar/taban.html' %}
+{% block title %}Doğrulama Başarısız — Çiftçi Pazarı{% endblock %}
+{% block content %}
+
+<div class="auth-sayfa">
+    <div class="auth-kart" style="text-align:center;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:48px;height:48px;color:var(--terracotta);margin-bottom:8px;">
+            <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+        </svg>
+        <h1>Bağlantı geçersiz veya süresi dolmuş</h1>
+        <p style="color:var(--ink-soft);">
+            Bu doğrulama bağlantısı artık çalışmıyor. Yeni bir bağlantı talep edebilirsiniz.
+        </p>
+        <a href="{% url 'dogrulama_tekrar_gonder' %}" class="btn btn-primary" style="margin-top:8px;">Yeniden Gönder</a>
+    </div>
+</div>
+
+{% endblock %}

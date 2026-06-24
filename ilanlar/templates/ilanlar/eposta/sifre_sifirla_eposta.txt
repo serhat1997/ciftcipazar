@@ -1,0 +1,11 @@
+Merhaba {{ user.username }},
+
+Çiftçi Pazarı hesabınız için bir şifre sıfırlama talebinde bulunuldu.
+Yeni bir şifre belirlemek için aşağıdaki bağlantıya tıklayın:
+
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+
+Bu talebi siz yapmadıysanız, bu e-postayı görmezden gelebilirsiniz; şifreniz değişmeyecektir.
+
+İyi alışverişler dileriz,
+Çiftçi Pazarı

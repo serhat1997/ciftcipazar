@@ -1,0 +1,14 @@
+{% extends 'ilanlar/taban.html' %}
+{% block title %}İlanı Sil — Çiftçi Pazarı{% endblock %}
+{% block content %}
+
+<h1>İlanı Sil</h1>
+<p>"<strong>{{ ilan.baslik }}</strong>" başlıklı ilanı silmek istediğinize emin misiniz? Bu işlem geri alınamaz.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a href="{% url 'ilan_detay' ilan.pk %}" class="btn btn-secondary">Vazgeç</a>
+</form>
+
+{% endblock %}

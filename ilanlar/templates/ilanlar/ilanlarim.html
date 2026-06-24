@@ -1,0 +1,44 @@
+{% extends 'ilanlar/taban.html' %}
+{% block title %}İlanlarım — Çiftçi Pazarı{% endblock %}
+{% block content %}
+
+<h1>İlanlarım</h1>
+<a href="{% url 'ilan_olustur' %}" class="btn btn-primary">+ Yeni İlan Ver</a>
+
+<table class="liste-tablosu">
+    <thead>
+        <tr>
+            <th>Başlık</th><th>Kategori</th><th>Miktar</th><th>Fiyat</th><th>Hasat Tarihi</th>
+            <th>Görüntülenme</th><th>Favori</th><th>Durum</th><th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ilan in ilanlar %}
+        <tr>
+            <td><a href="{% url 'ilan_detay' ilan.pk %}">{{ ilan.baslik }}</a></td>
+            <td>{{ ilan.kategori }}</td>
+            <td>{{ ilan.miktar }} {{ ilan.get_birim_display }}</td>
+            <td>{{ ilan.fiyat }} TL</td>
+            <td>{{ ilan.hasat_tarihi }}</td>
+            <td>
+                <span class="istatistik-rozet">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                    {{ ilan.goruntulenme_sayisi }}
+                </span>
+            </td>
+            <td>
+                <span class="istatistik-rozet">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.6-10-9.3C.5 8.4 2.3 5 5.6 5c1.9 0 3.4 1 4.4 2.4C11 6 12.5 5 14.4 5 17.7 5 19.5 8.4 22 11.7 19.5 16.4 12 21 12 21z"/></svg>
+                    {{ ilan.favori_adedi }}
+                </span>
+            </td>
+            <td>{% if ilan.aktif %}<span class="durum-aktif">Aktif</span>{% else %}<span class="durum-pasif">Pasif</span>{% endif %}</td>
+            <td><a href="{% url 'ilan_duzenle' ilan.pk %}">Düzenle</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9">Henüz ilan vermediniz.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

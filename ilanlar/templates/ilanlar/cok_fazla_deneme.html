@@ -1,0 +1,19 @@
+{% extends 'ilanlar/taban.html' %}
+{% block title %}Çok Fazla Deneme — Çiftçi Pazarı{% endblock %}
+{% block content %}
+
+<div class="auth-sayfa">
+    <div class="auth-kart" style="text-align:center;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:48px;height:48px;color:var(--terracotta);margin-bottom:8px;">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.01"/>
+        </svg>
+        <h1>Çok fazla deneme yapıldı</h1>
+        <p style="color:var(--ink-soft);">
+            Güvenlik amacıyla, kısa süre içinde çok fazla istek gönderdiğiniz için
+            bu işlemi geçici olarak sınırladık. Lütfen birkaç dakika sonra tekrar deneyin.
+        </p>
+        <a href="{% url 'anasayfa' %}" class="btn btn-secondary" style="margin-top:8px;">Anasayfaya dön</a>
+    </div>
+</div>
+
+{% endblock %}

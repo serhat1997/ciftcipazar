@@ -1,0 +1,95 @@
+{% extends 'ilanlar/taban.html' %}
+{% block title %}{{ baslik }} — Çiftçi Pazarı{% endblock %}
+{% block content %}
+
+<h1>{{ baslik }}</h1>
+
+<form method="post" enctype="multipart/form-data" class="form-dikey">
+    {% csrf_token %}
+
+    {% for error in form.non_field_errors %}
+        <div class="form-hata form-hata-genel">{{ error }}</div>
+    {% endfor %}
+
+    {% for field in form %}
+        {% if field.name != 'yeni_kategori' %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                {% for error in field.errors %}<div class="form-hata">{{ error }}</div>{% endfor %}
+            </div>
+
+            {% if field.name == 'kategori' %}
+            <div class="form-group yeni-kategori-group">
+                <div class="yeni-kategori-ayrac"><span>veya</span></div>
+                {{ form.yeni_kategori.label_tag }}
+                {{ form.yeni_kategori }}
+                {% if form.yeni_kategori.help_text %}<small>{{ form.yeni_kategori.help_text }}</small>{% endif %}
+                {% for error in form.yeni_kategori.errors %}<div class="form-hata">{{ error }}</div>{% endfor %}
+            </div>
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+
+    <div class="form-group">
+        <label>Ek Fotoğraflar (en fazla {{ max_ek_fotograf }} adet)</label>
+        <input type="file" name="ek_fotograflar" multiple accept="image/*">
+        <small>Kapak fotoğrafına ek olarak, ürünün farklı açılardan fotoğraflarını ekleyebilirsin.</small>
+    </div>
+
+    {% if ilan and ilan.ek_fotograflar.exists %}
+    <div class="form-group">
+        <label>Mevcut Ek Fotoğraflar</label>
+        <div class="galeri-yonetim">
+            {% for f in ilan.ek_fotograflar.all %}
+            <div class="galeri-yonetim-item">
+                <img src="{{ f.gorsel.url }}" alt="">
+                <button type="submit" form="sil-foto-{{ f.pk }}" class="btn btn-danger btn-kucuk">Sil</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+</form>
+
+{% if ilan %}
+    {% for f in ilan.ek_fotograflar.all %}
+    <form id="sil-foto-{{ f.pk }}" action="{% url 'ilan_fotograf_sil' f.pk %}" method="post" style="display:none;">
+        {% csrf_token %}
+    </form>
+    {% endfor %}
+{% endif %}
+
+<script>
+// Şehir seçildiğinde ilçe listesini AJAX ile günceller
+document.addEventListener('DOMContentLoaded', function () {
+    const sehirSelect = document.getElementById('id_sehir');
+    const ilceSelect = document.getElementById('id_ilce');
+    if (!sehirSelect || !ilceSelect) return;
+
+    sehirSelect.addEventListener('change', function () {
+        const sehirId = this.value;
+        ilceSelect.innerHTML = '<option value="">Yükleniyor...</option>';
+        if (!sehirId) {
+            ilceSelect.innerHTML = '<option value="">---------</option>';
+            return;
+        }
+        fetch(`{% url 'ilceler_json' %}?sehir_id=${sehirId}`)
+            .then(res => res.json())
+            .then(data => {
+                ilceSelect.innerHTML = '<option value="">---------</option>';
+                data.forEach(ilce => {
+                    const opt = document.createElement('option');
+                    opt.value = ilce.id;
+                    opt.textContent = ilce.ad;
+                    ilceSelect.appendChild(opt);
+                });
+            });
+    });
+});
+</script>
+
+{% endblock %}

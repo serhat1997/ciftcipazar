@@ -1,0 +1,31 @@
+{% extends 'ilanlar/taban.html' %}
+{% block title %}Yeni Şifre Belirle — Çiftçi Pazarı{% endblock %}
+{% block content %}
+
+<div class="auth-sayfa">
+    <div class="auth-kart">
+        {% if validlink %}
+            <h1>Yeni Şifre Belirle</h1>
+            <form method="post" class="form-dikey">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="form-group">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                        {% for error in field.errors %}<div class="form-hata">{{ error }}</div>{% endfor %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary">Şifreyi Güncelle</button>
+            </form>
+        {% else %}
+            <h1>Bağlantı Geçersiz</h1>
+            <p style="text-align:center; color:var(--ink-soft);">
+                Bu şifre sıfırlama bağlantısının süresi dolmuş veya daha önce kullanılmış.
+            </p>
+            <a href="{% url 'password_reset' %}" class="btn btn-primary" style="width:100%; justify-content:center;">Yeniden Talep Et</a>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

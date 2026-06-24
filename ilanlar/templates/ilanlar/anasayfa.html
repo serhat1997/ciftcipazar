@@ -1,0 +1,102 @@
+{% extends 'ilanlar/taban.html' %}
+{% block title %}Çiftçi Pazarı — Taze Sebze &amp; Meyve İlanları{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <svg class="hero-desen" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="30" cy="30" r="14" fill="currentColor"/>
+        <circle cx="65" cy="20" r="9" fill="currentColor"/>
+        <circle cx="75" cy="55" r="16" fill="currentColor"/>
+        <circle cx="20" cy="70" r="10" fill="currentColor"/>
+    </svg>
+    <div class="hero-icerik">
+        <h1>Bahçeden sofraya, aracısız.</h1>
+        <p>Üreticiler hasat ettiği sebze ve meyveyi doğrudan ilana koyar, alıcılar şehrine ve bütçesine uygun ürünü bulup satıcıyla doğrudan iletişime geçer.</p>
+        <div class="hero-rozetler">
+            <span class="hero-rozet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><circle cx="12" cy="13" r="7"/><path d="M12 6q-1.4-2-3-1"/></svg>
+                20 ürün kategorisi
+            </span>
+            <span class="hero-rozet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M12 22s7-7.5 7-12a7 7 0 10-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                81 il, 973 ilçe
+            </span>
+            <span class="hero-rozet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.81.3 1.6.54 2.37a2 2 0 01-.45 2.11L8.09 9.31a16 16 0 006.6 6.6l1.11-1.11a2 2 0 012.11-.45c.77.24 1.56.42 2.37.54A2 2 0 0122 16.92z"/></svg>
+                Aracısız, doğrudan iletişim
+            </span>
+        </div>
+    </div>
+</section>
+
+{% if form.fields.kategori.queryset %}
+<div class="hizli-kategoriler">
+    <a href="{% url 'anasayfa' %}" class="hizli-kategori{% if not request.GET.kategori %} secili{% endif %}">Tümü</a>
+    {% for kat in form.fields.kategori.queryset %}
+        <a href="?kategori={{ kat.id }}" class="hizli-kategori{% if request.GET.kategori == kat.id|stringformat:'s' %} secili{% endif %}">{{ kat.ad }}</a>
+    {% endfor %}
+</div>
+{% endif %}
+
+<form method="get" class="filtre-formu">
+    <div class="filtre-grid">
+        <div class="form-group">
+            <label>Ara</label>
+            <input type="text" name="q" value="{{ arama }}" placeholder="örn: çilek">
+        </div>
+        <div class="form-group">
+            {{ form.kategori.label_tag }}
+            {{ form.kategori }}
+        </div>
+        <div class="form-group">
+            {{ form.sehir.label_tag }}
+            {{ form.sehir }}
+        </div>
+        <div class="form-group">
+            {{ form.ilce.label_tag }}
+            {{ form.ilce }}
+        </div>
+        <div class="form-group">
+            {{ form.min_fiyat.label_tag }}
+            {{ form.min_fiyat }}
+        </div>
+        <div class="form-group">
+            {{ form.max_fiyat.label_tag }}
+            {{ form.max_fiyat }}
+        </div>
+        <div class="form-group">
+            {{ form.sirala.label_tag }}
+            {{ form.sirala }}
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Filtrele</button>
+    <a href="{% url 'anasayfa' %}" class="btn btn-secondary">Temizle</a>
+</form>
+
+<div class="ilan-grid">
+    {% for ilan in ilanlar %}
+        {% include 'ilanlar/_ilan_karti.html' %}
+    {% empty %}
+        <p>Aramanıza uygun ilan bulunamadı.</p>
+    {% endfor %}
+</div>
+
+{% if sayfa.paginator.num_pages > 1 %}
+<nav class="sayfalama" aria-label="Sayfalar">
+    {% if sayfa.has_previous %}
+        <a href="?{% if querystring %}{{ querystring }}&{% endif %}sayfa={{ sayfa.previous_page_number }}" class="sayfalama-link">‹ Önceki</a>
+    {% else %}
+        <span class="sayfalama-link sayfalama-devre-disi">‹ Önceki</span>
+    {% endif %}
+
+    <span class="sayfalama-bilgi">Sayfa {{ sayfa.number }} / {{ sayfa.paginator.num_pages }}</span>
+
+    {% if sayfa.has_next %}
+        <a href="?{% if querystring %}{{ querystring }}&{% endif %}sayfa={{ sayfa.next_page_number }}" class="sayfalama-link">Sonraki ›</a>
+    {% else %}
+        <span class="sayfalama-link sayfalama-devre-disi">Sonraki ›</span>
+    {% endif %}
+</nav>
+{% endif %}
+
+{% endblock %}

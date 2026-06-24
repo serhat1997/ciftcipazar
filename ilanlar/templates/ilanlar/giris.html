@@ -1,0 +1,28 @@
+{% extends 'ilanlar/taban.html' %}
+{% block title %}Giriş Yap — Çiftçi Pazarı{% endblock %}
+{% block content %}
+
+<div class="auth-sayfa">
+    <div class="auth-kart">
+        <h1>Giriş Yap</h1>
+        <form method="post" class="form-dikey">
+            {% csrf_token %}
+            {% for error in form.non_field_errors %}
+                <div class="form-hata form-hata-genel">{{ error }}</div>
+            {% endfor %}
+            {% for field in form %}
+                <div class="form-group">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% for error in field.errors %}<div class="form-hata">{{ error }}</div>{% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Giriş Yap</button>
+        </form>
+        <p class="auth-alt-link"><a href="{% url 'password_reset' %}">Şifremi unuttum</a></p>
+        <p class="auth-alt-link"><a href="{% url 'dogrulama_tekrar_gonder' %}">Doğrulama e-postasını tekrar gönder</a></p>
+        <p class="auth-alt-link">Hesabınız yok mu? <a href="{% url 'kayit' %}">Üye olun</a></p>
+    </div>
+</div>
+
+{% endblock %}

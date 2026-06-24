@@ -1,0 +1,15 @@
+{% extends 'ilanlar/taban.html' %}
+{% block title %}Favorilerim — Çiftçi Pazarı{% endblock %}
+{% block content %}
+
+<h1>Favorilerim</h1>
+
+<div class="ilan-grid">
+    {% for ilan in ilanlar %}
+        {% include 'ilanlar/_ilan_karti.html' %}
+    {% empty %}
+        <p>Henüz favorilere eklediğiniz bir ilan yok. İlan kartlarındaki kalp ikonuna tıklayarak ekleyebilirsiniz.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

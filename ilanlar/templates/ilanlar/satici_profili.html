@@ -1,0 +1,28 @@
+{% extends 'ilanlar/taban.html' %}
+{% block title %}{{ satici.username }} — Çiftçi Pazarı{% endblock %}
+{% block content %}
+
+<div class="satici-profil-baslik">
+    <div class="satici-avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+    </div>
+    <div>
+        <h1>{{ satici.username }}</h1>
+        <p class="satici-profil-meta">
+            Üyelik: {{ satici.date_joined|date:"d.m.Y" }} ·
+            Toplam {{ toplam_ilan_sayisi }} ilan verdi ·
+            Şu an {{ ilanlar|length }} aktif ilanı var
+        </p>
+    </div>
+</div>
+
+<h3>Aktif İlanları</h3>
+<div class="ilan-grid">
+    {% for ilan in ilanlar %}
+        {% include 'ilanlar/_ilan_karti.html' %}
+    {% empty %}
+        <p>Bu satıcının şu anda aktif ilanı bulunmuyor.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'ilanlar/taban.html' %}
+{% block title %}Doğrulama E-postasını Yeniden Gönder — Çiftçi Pazarı{% endblock %}
+{% block content %}
+
+<div class="auth-sayfa">
+    <div class="auth-kart">
+        <h1>Doğrulama E-postasını Yeniden Gönder</h1>
+        <form method="post" class="form-dikey">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_kullanici_adi">Kullanıcı Adı</label>
+                <input type="text" id="id_kullanici_adi" name="kullanici_adi" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Gönder</button>
+        </form>
+        <p class="auth-alt-link"><a href="{% url 'giris' %}">Giriş sayfasına dön</a></p>
+    </div>
+</div>
+
+{% endblock %}

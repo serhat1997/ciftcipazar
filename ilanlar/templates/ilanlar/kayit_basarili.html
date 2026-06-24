@@ -1,0 +1,21 @@
+{% extends 'ilanlar/taban.html' %}
+{% block title %}Üyeliğiniz Oluşturuldu — Çiftçi Pazarı{% endblock %}
+{% block content %}
+
+<div class="auth-sayfa">
+    <div class="auth-kart" style="text-align:center;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:48px;height:48px;color:var(--forest);margin-bottom:8px;">
+            <path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/>
+        </svg>
+        <h1>E-postanızı kontrol edin</h1>
+        <p style="color:var(--ink-soft);">
+            <strong>{{ eposta }}</strong> adresine bir doğrulama bağlantısı gönderdik.
+            Hesabınızı aktifleştirmek için e-postadaki bağlantıya tıklayın.
+        </p>
+        <p class="auth-alt-link">
+            E-posta gelmedi mi? <a href="{% url 'dogrulama_tekrar_gonder' %}">Yeniden gönder</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'ilanlar/taban.html' %}
+{% block title %}Üye Ol — Çiftçi Pazarı{% endblock %}
+{% block content %}
+
+<div class="auth-sayfa">
+    <div class="auth-kart">
+        <h1>Üye Ol</h1>
+        <form method="post" class="form-dikey">
+            {% csrf_token %}
+            {% for field in form %}
+                {% if field.name == 'kvkk_onay' %}
+                    <div class="form-group form-group-checkbox">
+                        <label>
+                            {{ field }}
+                            KVKK Aydınlatma Metni'ni <a href="{% url 'kvkk' %}" target="_blank">okudum, kabul ediyorum</a>.
+                        </label>
+                        {% for error in field.errors %}<div class="form-hata">{{ error }}</div>{% endfor %}
+                    </div>
+                {% else %}
+                    <div class="form-group">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                        {% for error in field.errors %}<div class="form-hata">{{ error }}</div>{% endfor %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Üye Ol</button>
+        </form>
+        <p class="auth-alt-link">Zaten üye misiniz? <a href="{% url 'giris' %}">Giriş yapın</a></p>
+    </div>
+</div>
+
+{% endblock %}
